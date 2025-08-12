@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Messages</title>
+    <link rel="stylesheet" href="chat/chat.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>💬 Messages</h1>
+                <div class="user-status">Online</div>
+            </div>
+
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search contacts...">
+            </div>
+
+            <div style="padding: 10px 20px 0 20px;">
+                <button id="addContactBtn" style="width: 100%; padding: 10px; border-radius: 25px; background: linear-gradient(45deg, #667eea, #764ba2); color: white; border: none; font-size: 16px; cursor: pointer; margin-bottom: 10px;">➕ Add Contact</button>
+            </div>
+            <div class="contacts-list" id="contactsList">
+                <!-- Contacts will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div id="welcomeScreen" class="welcome-screen">
+                <button class="contacts-toggle" onclick="toggleSidebar()">💬 Choose Contact</button>
+                <div class="icon">💬</div>
+                <h2>Welcome to Messages</h2>
+                <p>Select a contact from the sidebar to start chatting</p>
+            </div>
+
+            <div id="chatContainer" class="hidden">
+                <div class="mobile-header" id="mobileHeader">
+                    <button class="mobile-back-btn" onclick="goBackToContacts()">←</button>
+                    <h3 id="mobileContactName">Contact Name</h3>
+                </div>
+                
+                <div class="chat-header" id="chatHeader">
+                    <!-- Chat header will be populated by JavaScript -->
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be populated by JavaScript -->
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="chat-input-group">
+                        <textarea id="chatInput" class="chat-input" placeholder="Type a message..." rows="1"></textarea>
+                        <button id="sendBtn" class="send-btn">📤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat/chat.js"></script>
+    <script>
+    document.getElementById('addContactBtn').addEventListener('click', function() {
+        const wallet = prompt('Enter wallet address for new contact:');
+        if (!wallet) return;
+        const username = prompt('Enter username to display:');
+        if (!username) return;
+        // Add to contacts (uses contacts variable from chat.js)
+        if (typeof contacts !== 'undefined') {
+            if (contacts[wallet.toLowerCase()]) {
+                alert('Contact with this wallet address already exists.');
+                return;
+            }
+            contacts[wallet.toLowerCase()] = {
+                id: wallet.toLowerCase(),
+                name: username,
+                status: 'offline',
+                lastMessage: '',
+                lastMessageTime: new Date(),
+                unreadCount: 0,
+                messages: []
+            };
+            if (typeof renderContacts === 'function') renderContacts();
+        } else {
+            alert('Contacts list not initialized.');
+        }
+    });
+    </script>
+</body>
+</html>
